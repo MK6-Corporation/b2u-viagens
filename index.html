@@ -36,9 +36,8 @@
       <a href="#para-quem">Para quem é</a>
       <a href="#incluso">O que inclui</a>
       <a href="#oferta">Investimento</a>
-      <a href="#duvidas">Dúvidas</a>
     </nav>
-    <a class="btn btn-ouro btn-sm" href="#perfil">Falar com especialista</a>
+    <a class="btn btn-ouro btn-sm" href="#perfil" data-abre-form>Falar com especialista</a>
   </div>
 </header>
 
@@ -56,7 +55,7 @@
       <h1>Suas viagens e milhas, geridas por especialistas.</h1>
       <p class="hero-sub">Um acompanhamento personalizado para quem viaja com frequência e quer ganhar tempo, reduzir esforço e otimizar gastos, com estratégia sob medida para elevar o nível de cada viagem.</p>
       <div class="hero-acoes">
-        <a class="btn btn-ouro btn-lg" href="#perfil" data-evento="cta-hero">Falar com um especialista</a>
+        <a class="btn btn-ouro btn-lg" href="#perfil" data-abre-form data-evento="cta-hero">Falar com um especialista</a>
         <a class="btn btn-vidro" href="#incluso">Ver o que está incluso</a>
       </div>
     </div>
@@ -155,105 +154,13 @@
           <small>a partir de</small>
           <p><span class="x">12x de</span> <span class="v">R$&nbsp;600</span></p>
         </div>
-        <a class="btn btn-ouro btn-lg btn-bloco" href="#perfil" data-evento="cta-oferta">Quero minha gestão</a>
+        <a class="btn btn-ouro btn-lg btn-bloco" href="#perfil" data-abre-form data-evento="cta-oferta">Quero minha gestão</a>
         <p class="miudo">Condições, prazos e formas de pagamento confirmados no atendimento. Valores sujeitos a alteração.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FORMULÁRIO -->
-<section class="sec perfil" id="perfil">
-  <div class="wrap perfil-grid">
-    <div class="perfil-texto">
-      <h2 class="titulo" data-rev>Vamos entender o seu perfil</h2>
-      <p class="lead" data-rev>Leva menos de um minuto. Ao enviar, abrimos o WhatsApp com as suas respostas para um especialista da B2U.</p>
-      <ul class="garantias" data-rev>
-        <li>Sem compromisso de contratação</li>
-        <li>Atendimento por pessoas, não por robôs</li>
-        <li>Seus dados usados só para este contato</li>
-      </ul>
-    </div>
-    <form class="form" id="form" novalidate>
-      <div class="campo">
-        <label for="f-nome">Seu nome</label>
-        <input id="f-nome" name="nome" type="text" autocomplete="name" required placeholder="Como podemos te chamar?">
-      </div>
-      <div class="campo">
-        <label for="f-cidade">Cidade</label>
-        <input id="f-cidade" name="cidade" type="text" autocomplete="address-level2" required placeholder="De onde você costuma embarcar?">
-      </div>
-      <fieldset class="campo">
-        <legend>Quantas viagens você faz por ano?</legend>
-        <div class="opcoes">
-          <label><input type="radio" name="freq" value="1 a 2" required><span>1 a 2</span></label>
-          <label><input type="radio" name="freq" value="3 a 5"><span>3 a 5</span></label>
-          <label><input type="radio" name="freq" value="6 a 10"><span>6 a 10</span></label>
-          <label><input type="radio" name="freq" value="mais de 10"><span>mais de 10</span></label>
-        </div>
-      </fieldset>
-      <fieldset class="campo">
-        <legend>Você viaja mais…</legend>
-        <div class="opcoes">
-          <label><input type="radio" name="tipo" value="a trabalho" required><span>a trabalho</span></label>
-          <label><input type="radio" name="tipo" value="a lazer"><span>a lazer</span></label>
-          <label><input type="radio" name="tipo" value="os dois"><span>os dois</span></label>
-        </div>
-      </fieldset>
-      <div class="campo">
-        <label for="f-milhas">Sobre milhas e pontos</label>
-        <select id="f-milhas" name="milhas" required>
-          <option value="">Selecione</option>
-          <option>Não acumulo</option>
-          <option>Acumulo, mas uso pouco</option>
-          <option>Acumulo e já uso</option>
-        </select>
-      </div>
-      <div class="campo">
-        <label for="f-obj">O que você mais quer agora?</label>
-        <select id="f-obj" name="objetivo" required>
-          <option value="">Selecione</option>
-          <option>Ganhar tempo</option>
-          <option>Gastar menos nas viagens</option>
-          <option>Viajar com mais conforto</option>
-          <option>Organizar tudo em um só lugar</option>
-        </select>
-      </div>
-      <label class="aceite"><input type="checkbox" name="aceite" required> <span>Concordo em ser contatado(a) pela B2U Viagens pelo WhatsApp sobre este serviço.</span></label>
-      <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="fbclid">
-      <p class="erro" id="form-erro" role="alert" hidden>Preencha todos os campos e marque o consentimento para continuar.</p>
-      <button class="btn btn-ouro btn-lg btn-bloco" type="submit">Enviar e falar no WhatsApp</button>
-    </form>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="sec faq" id="duvidas">
-  <div class="wrap faq-grid">
-    <div>
-      <h2 class="titulo" data-rev>Perguntas frequentes</h2>
-      <p class="lead" data-rev>Não encontrou a sua dúvida? <a class="link" href="https://wa.me/5562984813041?text=Ol%C3%A1%2C%20B2U%20Viagens!%20Vim%20pelo%20site%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20a%20Gest%C3%A3o%20de%20Viagens%20e%20Milhas." target="_blank" rel="noopener" data-wa>Chame no WhatsApp</a>.</p>
-    </div>
-    <div class="acordeao">
-      <details data-rev><summary>Como funciona a Gestão de Viagens e Milhas?</summary><p>É um acompanhamento personalizado: começamos pela análise do seu perfil e dos seus gastos e, a partir disso, montamos a estratégia para as suas viagens, com um especialista ao seu lado.</p></details>
-      <details data-rev><summary>Preciso já ter milhas ou pontos?</summary><p>Não. A estratégia pode usar recursos que você já tem ou oportunidades do mercado; isso é definido na análise do seu perfil.</p></details>
-      <details data-rev><summary>Quanto custa?</summary><p>O acompanhamento é a partir de 12x de R$ 600. As condições exatas para o seu caso são apresentadas no atendimento.</p></details>
-      <details data-rev><summary>Serve para viagens a trabalho e a lazer?</summary><p>Sim. Na análise entendemos todas as suas intenções de viagem, sejam de negócios, em família ou a dois.</p></details>
-      <details data-rev><summary>Como é o atendimento?</summary><p>Pelo WhatsApp, com especialistas que têm experiência prática no setor de viagens.</p></details>
-      <details data-rev><summary>Enviar o formulário me obriga a contratar?</summary><p>Não. O formulário só abre uma conversa para entendermos o seu perfil; você decide depois, com calma.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- CTA FINAL -->
-<section class="final">
-  <img class="final-mapa" src="img/mapa.png" alt="" width="432" height="235" aria-hidden="true" loading="lazy">
-  <div class="wrap final-in">
-    <h2 data-rev>A próxima viagem pode ser a mais leve que você já fez.</h2>
-    <p data-rev>Fale com um especialista da B2U e descubra o que dá para melhorar já nos próximos embarques.</p>
-    <a class="btn btn-ouro btn-lg" href="#perfil" data-rev data-evento="cta-final">Falar com um especialista</a>
-  </div>
-</section>
 </main>
 
 <footer class="rodape">
@@ -274,6 +181,83 @@
     <p>© 2026 B2U Viagens. Página criada pela MK6.</p>
   </div>
 </footer>
+
+<!-- POP-UP DO FORMULÁRIO -->
+<dialog class="modal" id="modal-form" aria-labelledby="modal-titulo">
+  <button class="modal-fechar" type="button" data-fecha aria-label="Fechar">×</button>
+  <form class="form" id="form" novalidate>
+    <div class="form-topo">
+      <p class="form-passo" id="form-passo">Etapa 1 de 4</p>
+      <div class="form-barra" aria-hidden="true"><span id="form-barra"></span></div>
+    </div>
+
+    <section class="etapa" data-etapa="1">
+      <h2 class="etapa-titulo" id="modal-titulo">Vamos entender o seu perfil</h2>
+      <div class="campo">
+        <label for="f-nome">Nome</label>
+        <input id="f-nome" name="nome" type="text" autocomplete="name" required placeholder="Seu nome completo">
+      </div>
+      <div class="campo">
+        <label for="f-tel">Telefone</label>
+        <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(00) 00000-0000">
+      </div>
+      <div class="campo">
+        <label for="f-email">E-mail</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="seu@email.com">
+      </div>
+    </section>
+
+    <section class="etapa" data-etapa="2" hidden>
+      <fieldset class="campo">
+        <legend class="etapa-titulo">Qual sua média de gastos mensais no cartão de crédito?</legend>
+        <div class="opcoes opcoes-col">
+          <label><input type="radio" name="gastos" value="1k a 5k" required><span>R$ 1 mil a 5 mil</span></label>
+          <label><input type="radio" name="gastos" value="5k a 10k"><span>R$ 5 mil a 10 mil</span></label>
+          <label><input type="radio" name="gastos" value="10k a 50k"><span>R$ 10 mil a 50 mil</span></label>
+          <label><input type="radio" name="gastos" value="Acima de 50k"><span>Acima de R$ 50 mil</span></label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="etapa" data-etapa="3" hidden>
+      <fieldset class="campo">
+        <legend class="etapa-titulo">Você geralmente realiza quantas viagens por ano?</legend>
+        <div class="opcoes opcoes-col">
+          <label><input type="radio" name="freq" value="1 a 5 viagens" required><span>1 a 5 viagens</span></label>
+          <label><input type="radio" name="freq" value="5 a 10 viagens"><span>5 a 10 viagens</span></label>
+          <label><input type="radio" name="freq" value="10 a 20 viagens"><span>10 a 20 viagens</span></label>
+          <label><input type="radio" name="freq" value="Acima de 20 viagens"><span>Acima de 20 viagens</span></label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="etapa" data-etapa="4" hidden>
+      <fieldset class="campo">
+        <legend class="etapa-titulo">Sobre milhas e pontos</legend>
+        <div class="opcoes opcoes-col">
+          <label><input type="radio" name="milhas" value="Não acumulo" required><span>Não acumulo</span></label>
+          <label><input type="radio" name="milhas" value="Acumulo, mas uso pouco"><span>Acumulo, mas uso pouco</span></label>
+          <label><input type="radio" name="milhas" value="Acumulo e já uso"><span>Acumulo e já uso</span></label>
+        </div>
+      </fieldset>
+      <label class="aceite"><input type="checkbox" name="aceite" required> <span>Concordo em ser contatado(a) pela B2U Viagens sobre este serviço.</span></label>
+    </section>
+
+    <section class="etapa etapa-fim" data-etapa="5" hidden>
+      <div class="fim-icone" aria-hidden="true">✓</div>
+      <h2 class="etapa-titulo">Obrigado pelo seu cadastro!</h2>
+      <p>Recebemos as suas respostas. Em breve, um especialista da B2U vai ligar para você para agendar a sua consultoria.</p>
+      <a class="btn btn-ouro btn-lg btn-bloco" href="obrigado.html">Ver os próximos passos</a>
+    </section>
+
+    <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="fbclid">
+    <p class="erro" id="form-erro" role="alert" hidden></p>
+    <div class="form-acoes" id="form-acoes">
+      <button class="btn btn-vidro-escuro" type="button" id="form-voltar" hidden>Voltar</button>
+      <button class="btn btn-ouro btn-lg" type="submit" id="form-avancar">Avançar</button>
+    </div>
+  </form>
+</dialog>
 
 <a class="wa-flutuante" href="https://wa.me/5562984813041?text=Ol%C3%A1%2C%20B2U%20Viagens!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20Gest%C3%A3o%20de%20Viagens%20e%20Milhas." target="_blank" rel="noopener" aria-label="Falar com a B2U Viagens no WhatsApp" data-wa>
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg>

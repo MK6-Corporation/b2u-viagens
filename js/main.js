@@ -47,36 +47,108 @@
     a.addEventListener('click', function () { evento('Contact', { content_name: PRODUTO }); });
   });
 
-  // Formulário → WhatsApp
-  if (!form) return;
+  // Formulário em pop-up, por etapas
+  var modal = document.getElementById('modal-form');
+  if (!form || !modal) return;
   var erro = document.getElementById('form-erro');
+  var rotulo = document.getElementById('form-passo');
+  var barra = document.getElementById('form-barra');
+  var btnVoltar = document.getElementById('form-voltar');
+  var btnAvancar = document.getElementById('form-avancar');
+  var acoes = document.getElementById('form-acoes');
+  var etapas = form.querySelectorAll('.etapa');
+  var TOTAL = 4;
+  var atual = 1;
   var iniciou = false;
-  form.addEventListener('focusin', function () {
+
+  function mostrar(n) {
+    atual = n;
+    etapas.forEach(function (s) { s.hidden = +s.dataset.etapa !== n; });
+    var fim = n > TOTAL;
+    rotulo.textContent = fim ? 'Cadastro concluído' : 'Etapa ' + n + ' de ' + TOTAL;
+    barra.style.width = (fim ? 100 : n / TOTAL * 100) + '%';
+    acoes.hidden = fim;
+    btnVoltar.hidden = n === 1;
+    btnAvancar.textContent = n === TOTAL ? 'Concluir' : 'Avançar';
+    erro.hidden = true;
+    var foco = form.querySelector('.etapa[data-etapa="' + n + '"] input:not([type=hidden]), .etapa[data-etapa="' + n + '"] a');
+    if (foco && window.matchMedia('(min-width: 761px)').matches) foco.focus();
+  }
+
+  function abrir(ev) {
+    if (ev) ev.preventDefault();
+    if (atual > TOTAL) { form.reset(); mostrar(1); }
+    if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
+    document.body.classList.add('modal-aberto');
     if (!iniciou) { iniciou = true; evento('InitiateCheckout', { content_name: PRODUTO }); }
+  }
+  function fechar() {
+    if (typeof modal.close === 'function') modal.close(); else modal.removeAttribute('open');
+  }
+  modal.addEventListener('close', function () { document.body.classList.remove('modal-aberto'); });
+  modal.addEventListener('click', function (ev) { if (ev.target === modal) fechar(); });
+  modal.querySelector('[data-fecha]').addEventListener('click', fechar);
+  document.querySelectorAll('[data-abre-form]').forEach(function (a) { a.addEventListener('click', abrir); });
+  if (location.hash === '#perfil') abrir();
+
+  // Máscara de telefone
+  var tel = form.elements.telefone;
+  tel.addEventListener('input', function () {
+    var d = tel.value.replace(/\D/g, '').slice(0, 11);
+    var r = d;
+    if (d.length > 2) r = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length > 7) r = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+    tel.value = r;
   });
+
+  function valida(n) {
+    var f = form.elements;
+    if (n === 1) {
+      var regras = {
+        nome: f.nome.value.trim().length >= 2,
+        telefone: f.telefone.value.replace(/\D/g, '').length >= 10,
+        email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())
+      };
+      var msg = { nome: 'Informe o seu nome.', telefone: 'Informe um telefone com DDD.', email: 'Informe um e-mail válido.' };
+      var falhas = Object.keys(regras).filter(function (k) {
+        f[k].classList.toggle('invalido', !regras[k]);
+        return !regras[k];
+      });
+      return falhas.length ? msg[falhas[0]] : '';
+    }
+    if (n === 2 && !f.gastos.value) return 'Escolha uma opção para continuar.';
+    if (n === 3 && !f.freq.value) return 'Escolha uma opção para continuar.';
+    if (n === 4) {
+      if (!f.milhas.value) return 'Escolha uma opção para continuar.';
+      if (!f.aceite.checked) return 'Marque o consentimento para concluir.';
+    }
+    return '';
+  }
+
+  form.addEventListener('input', function (ev) {
+    ev.target.classList.remove('invalido');
+    erro.hidden = true;
+  });
+  form.addEventListener('change', function () { erro.hidden = true; });
+
+  btnVoltar.addEventListener('click', function () { if (atual > 1) mostrar(atual - 1); });
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var f = form.elements;
-    var ok = true;
-    ['nome', 'cidade', 'milhas', 'objetivo'].forEach(function (n) {
-      var vazio = !f[n].value.trim();
-      f[n].classList.toggle('invalido', vazio);
-      if (vazio) ok = false;
-    });
-    if (!f.freq.value || !f.tipo.value || !f.aceite.checked) ok = false;
-    erro.hidden = ok;
-    if (!ok) { erro.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    var problema = valida(atual);
+    if (problema) { erro.textContent = problema; erro.hidden = false; return; }
+    if (atual < TOTAL) { mostrar(atual + 1); return; }
 
+    var f = form.elements;
     var linhas = [
       'Olá, B2U Viagens! Vim pelo site e quero saber mais sobre a ' + PRODUTO + '.',
       '',
       'Nome: ' + f.nome.value.trim(),
-      'Cidade: ' + f.cidade.value.trim(),
+      'Telefone: ' + f.telefone.value.trim(),
+      'E-mail: ' + f.email.value.trim(),
+      'Gasto mensal no cartão: ' + f.gastos.value,
       'Viagens por ano: ' + f.freq.value,
-      'Viajo mais: ' + f.tipo.value,
-      'Milhas e pontos: ' + f.milhas.value,
-      'O que mais quero agora: ' + f.objetivo.value
+      'Milhas e pontos: ' + f.milhas.value
     ];
     var utm = ['utm_source', 'utm_medium', 'utm_campaign'].map(function (k) { return f[k].value; }).filter(Boolean);
     if (utm.length) linhas.push('', 'Origem: ' + utm.join(' / '));
@@ -85,7 +157,8 @@
     var wa = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(linhas.join('\n'));
     try { sessionStorage.setItem('b2u_wa', wa); } catch (e) {}
     window.open(wa, '_blank', 'noopener');
-    // Página de obrigado com os próximos passos
-    setTimeout(function () { location.href = 'obrigado.html'; }, 400);
+    mostrar(TOTAL + 1);
   });
+
+  mostrar(1);
 })();

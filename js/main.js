@@ -82,6 +82,10 @@
     if (utm.length) linhas.push('', 'Origem: ' + utm.join(' / '));
 
     evento('Lead', { content_name: PRODUTO, currency: 'BRL', value: 600 });
-    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(linhas.join('\n')), '_blank', 'noopener');
+    var wa = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(linhas.join('\n'));
+    try { sessionStorage.setItem('b2u_wa', wa); } catch (e) {}
+    window.open(wa, '_blank', 'noopener');
+    // Página de obrigado com os próximos passos
+    setTimeout(function () { location.href = 'obrigado.html'; }, 400);
   });
 })();

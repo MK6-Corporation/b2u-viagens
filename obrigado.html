@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro recebido | B2U Viagens</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#051345">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="pg-obrigado">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo" id="topo">
+  <div class="wrap topo-in">
+    <a class="marca" href="./" aria-label="B2U Viagens, voltar ao site">
+      <img src="img/logo.png" alt="B2U Viagens" width="720" height="172">
+    </a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- CONFIRMAÇÃO -->
+<section class="final obrigado-topo">
+  <img class="final-mapa" src="img/mapa.png" alt="" width="432" height="235" aria-hidden="true">
+  <div class="wrap final-in">
+    <p class="hero-pre">Cadastro recebido</p>
+    <h1>Obrigado! Seu cadastro foi enviado.</h1>
+    <p>Um especialista da B2U vai falar com você em breve. Veja como funcionam os próximos passos.</p>
+  </div>
+</section>
+
+<!-- PRÓXIMOS PASSOS -->
+<section class="sec passos" id="proximos-passos">
+  <div class="wrap">
+    <div class="cab">
+      <h2 class="titulo" data-rev>Seus próximos passos</h2>
+    </div>
+    <ol class="passos-lista">
+      <li data-rev><span class="num">1</span><small class="passo-rotulo">Passo 01 · concluído</small><h3>Preenchimento do formulário</h3><p>Pronto! Já recebemos as suas respostas.</p></li>
+      <li data-rev><span class="num">2</span><small class="passo-rotulo">Passo 02</small><h3>Ligação de agendamento de uma consultoria</h3><p>Um especialista da B2U liga para você para combinar o melhor dia e horário.</p></li>
+      <li data-rev><span class="num">3</span><small class="passo-rotulo">Passo 03</small><h3>Agendamento da consultoria estratégica</h3><p>Com a data confirmada, você recebe o convite da sua consultoria estratégica.</p></li>
+    </ol>
+    <div class="obrigado-acoes" data-rev>
+      <a class="btn btn-ouro btn-lg" id="obrigado-wa" href="https://wa.me/5562984813041?text=Ol%C3%A1%2C%20B2U%20Viagens!%20Acabei%20de%20preencher%20o%20cadastro%20no%20site." target="_blank" rel="noopener" data-wa>Falar agora no WhatsApp</a>
+      <a class="btn btn-vidro-escuro" href="./">Voltar ao site</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap rod-grid">
+    <div>
+      <img class="rod-logo placa" src="img/logo.png" alt="B2U Viagens" width="720" height="172" loading="lazy">
+      <p>Gestão de Viagens e Milhas: acompanhamento personalizado para quem viaja com frequência.</p>
+    </div>
+    <ul class="rod-contatos">
+      <li><a href="https://wa.me/5562984813041" target="_blank" rel="noopener" data-wa>WhatsApp (62) 98481-3041</a></li>
+      <li><a href="mailto:gestmilhas@gmail.com">gestmilhas@gmail.com</a></li>
+      <li><a href="https://instagram.com/b2uviagens" target="_blank" rel="noopener">Instagram @b2uviagens</a></li>
+    </ul>
+  </div>
+  <div class="wrap rod-legal">
+    <p>© 2026 B2U Viagens. Página criada pela MK6.</p>
+  </div>
+</footer>
+
+<script>
+  // Usa a mensagem completa do formulário no botão de WhatsApp, se existir
+  try {
+    var wa = sessionStorage.getItem('b2u_wa');
+    if (wa) document.getElementById('obrigado-wa').href = wa;
+  } catch (e) {}
+</script>
+<script src="js/main.js" defer></script>
+<script src="https://mk6-corporation.github.io/mk6sites/assets/m.js" data-lp="b2u-viagens" defer></script>
+</body>
+</html>

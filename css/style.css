@@ -233,10 +233,6 @@ body.modal-aberto{overflow:hidden}
 .rod-contatos a:hover{color:var(--ouro-2)}
 .rod-legal{padding-top:28px;display:grid;gap:8px;font-size:13px;color:rgba(255,255,255,.62)}
 
-/* WhatsApp flutuante */
-.wa-flutuante{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:transform .3s var(--ease)}
-.wa-flutuante:hover{transform:scale(1.07)}
-.wa-flutuante svg{width:32px;height:32px}
 
 /* Movimento */
 @keyframes respira{from{transform:scale(1.12)}to{transform:scale(1.04)}}
@@ -285,5 +281,4 @@ body.modal-aberto{overflow:hidden}
   .modal .form{padding:30px 22px 24px}
   .etapa-titulo,legend.etapa-titulo{font-size:1.6rem}
   .final{padding:100px 0}
-  .wa-flutuante{width:56px;height:56px;right:16px;bottom:16px}
 }

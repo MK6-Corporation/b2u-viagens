@@ -2,6 +2,9 @@
 (function () {
   var WHATSAPP = '5562984813041';
   var PRODUTO = 'Gestão de Viagens e Milhas';
+  // CRM: URL do App da Web do Google Apps Script (termina em /exec). Ver apps-script.gs (fora do site).
+  // Vazia: o formulário ainda abre o WhatsApp, para nenhum lead se perder.
+  var CRM_URL = '';
 
   // Topo muda ao rolar
   var topo = document.getElementById('topo');
@@ -153,8 +156,27 @@
     evento('Lead', { content_name: PRODUTO, currency: 'BRL', value: 600 });
     var wa = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(linhas.join('\n'));
     try { sessionStorage.setItem('b2u_wa', wa); } catch (e) {}
-    window.open(wa, '_blank', 'noopener');
-    mostrar(TOTAL + 1);
+
+    if (!CRM_URL) {
+      window.open(wa, '_blank', 'noopener');
+      mostrar(TOTAL + 1);
+      return;
+    }
+
+    // Envia o lead para o CRM e leva para a página de agradecimento
+    var lead = { action: 'lead', pagina: location.href.split('#')[0] };
+    ['nome', 'telefone', 'email', 'gastos', 'freq', 'milhas', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid']
+      .forEach(function (k) { lead[k] = (f[k].value || '').trim(); });
+    btnAvancar.disabled = true;
+    btnAvancar.textContent = 'Enviando...';
+    var foi = false;
+    function seguir() { if (!foi) { foi = true; location.href = 'obrigado.html'; } }
+    fetch(CRM_URL, {
+      method: 'POST', mode: 'no-cors', keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(lead)
+    }).then(seguir, seguir);
+    setTimeout(seguir, 4000);
   });
 
   mostrar(1);

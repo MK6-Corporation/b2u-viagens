@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM de leads | B2U Viagens</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#051345">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#051345;--navy-2:#0B1F5E;--gelo:#EEF4FB;--linha:#DCE4F0;--ouro:#C9A35B;--ouro-2:#DDBB78;--cinza:#4A5677;--tinta:#0E1A3D;--branco:#fff;--ok:#1F7A4D;--erro:#B3261E;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:400 15px/1.5 var(--sans);color:var(--tinta);background:var(--gelo);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s,box-shadow .2s}
+.btn-ouro{background:var(--ouro);color:var(--navy)}
+.btn-ouro:hover{background:var(--ouro-2)}
+.btn-linha{background:var(--branco);border:1px solid var(--linha);color:var(--navy)}
+.btn-linha:hover{border-color:var(--navy)}
+.btn:disabled{opacity:.6;cursor:wait}
+
+/* Login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 80% at 50% 0%,var(--navy-2),var(--navy) 60%)}
+.login-box{width:100%;max-width:380px;background:var(--branco);border-radius:22px;padding:36px 32px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.login-box img{display:block;width:170px;height:auto;margin:0 auto 18px}
+.login-box h1{font:700 1.9rem/1.1 var(--serif);color:var(--navy);text-align:center;margin:0 0 4px}
+.login-box .sub{text-align:center;color:var(--cinza);margin:0 0 24px}
+.campo{display:grid;gap:6px;margin-bottom:14px}
+.campo label{font-weight:600;font-size:14px;color:var(--navy)}
+.campo input{border:1px solid var(--linha);border-radius:12px;padding:12px 14px;background:var(--branco)}
+.campo input:focus{border-color:var(--navy);outline:none}
+.login-box .btn{width:100%;margin-top:6px;padding:13px}
+.msg{min-height:1.4em;margin:12px 0 0;color:var(--erro);font-size:14px;text-align:center}
+
+/* Painel */
+.topo{background:var(--navy);color:#fff}
+.topo-in{max-width:1320px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px}
+.topo-in img{width:120px;height:auto;background:#fff;border-radius:10px;padding:6px 10px}
+.topo-in h1{font:700 1.5rem/1 var(--serif);margin:0;flex:1}
+.topo-in .btn-linha{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.topo-in .btn-linha:hover{border-color:#fff}
+main{max-width:1320px;margin:0 auto;padding:24px}
+.aviso{background:#FFF7E6;border:1px solid #F1D9A6;color:#6B4E12;border-radius:14px;padding:14px 18px;margin-bottom:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{background:var(--branco);border:1px solid var(--linha);border-radius:16px;padding:16px 18px}
+.kpi small{display:block;color:var(--cinza);font-weight:500}
+.kpi b{display:block;margin-top:4px;font:700 1.9rem/1.1 var(--sans);color:var(--navy);letter-spacing:-.02em}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.barra input,.barra select{border:1px solid var(--linha);border-radius:999px;padding:9px 16px;background:var(--branco)}
+.barra input{flex:1;min-width:220px}
+.barra .info{color:var(--cinza);font-size:14px;margin-left:auto}
+.tabela-wrap{background:var(--branco);border:1px solid var(--linha);border-radius:16px;overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:1100px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{position:sticky;top:0;background:#F7FAFD;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--cinza);font-weight:600;z-index:1}
+tbody tr:hover{background:#FAFCFF}
+tbody tr:last-child td{border-bottom:0}
+.nome{font-weight:600;color:var(--navy)}
+.contato a{color:var(--navy);text-decoration:none}
+.contato a:hover{text-decoration:underline}
+.contato .wa{font-size:12.5px;color:var(--ok);font-weight:600}
+.data{white-space:nowrap;color:var(--cinza)}
+.origem{font-size:13px;color:var(--cinza)}
+td select{border:1px solid var(--linha);border-radius:10px;padding:6px 8px;background:var(--branco);max-width:180px}
+td select[data-s="Novo"]{background:#EAF1FF;border-color:#BFD1F5}
+td select[data-s="Fechado"]{background:#E6F4EC;border-color:#B7DEC8}
+td select[data-s="Perdido"]{background:#F5F5F5;color:#666}
+td textarea{width:100%;min-width:180px;border:1px solid var(--linha);border-radius:10px;padding:6px 8px;resize:vertical;min-height:38px}
+.salvo{font-size:12px;color:var(--ok);height:1em}
+.vazio{padding:48px 20px;text-align:center;color:var(--cinza)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.toast.erro{background:var(--erro)}
+
+@media (max-width:860px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .topo-in h1{font-size:1.2rem}
+  .topo-in img{width:90px}
+  main{padding:16px}
+  .barra .info{margin-left:0;width:100%}
+  table,thead,tbody,tr,td{display:block;min-width:0}
+  thead{display:none}
+  .tabela-wrap{background:transparent;border:0}
+  tbody tr{background:var(--branco);border:1px solid var(--linha);border-radius:16px;padding:8px 4px;margin-bottom:12px}
+  td{border:0;padding:6px 14px}
+  td[data-r]::before{content:attr(data-r);display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--cinza);font-weight:600}
+}
+</style>
+</head>
+<body>
+
+<section class="login" id="tela-login">
+  <form class="login-box" id="login-form" novalidate>
+    <img src="../img/logo.png" alt="B2U Viagens" width="720" height="172">
+    <h1>CRM de leads</h1>
+    <p class="sub">Acesso restrito.</p>
+    <div class="campo">
+      <label for="usuario">Usuário</label>
+      <input id="usuario" autocomplete="username" required autocapitalize="none">
+    </div>
+    <div class="campo">
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password" required>
+    </div>
+    <button class="btn btn-ouro" type="submit" id="entrar">Entrar</button>
+    <p class="msg" id="login-msg" role="alert"></p>
+  </form>
+</section>
+
+<div id="painel" hidden>
+  <header class="topo">
+    <div class="topo-in">
+      <img src="../img/logo.png" alt="B2U Viagens" width="720" height="172">
+      <h1>CRM de leads</h1>
+      <a class="btn btn-linha" id="abrir-planilha" href="#" target="_blank" rel="noopener" hidden>Planilha</a>
+      <button class="btn btn-linha" type="button" id="sair">Sair</button>
+    </div>
+  </header>
+  <main>
+    <p class="aviso" id="aviso-config" hidden>O CRM ainda não está conectado à planilha. Enquanto isso, o formulário do site continua mandando os cadastros para o WhatsApp.</p>
+    <div class="kpis">
+      <div class="kpi"><small>Total de leads</small><b id="k-total">0</b></div>
+      <div class="kpi"><small>Novos (sem contato)</small><b id="k-novos">0</b></div>
+      <div class="kpi"><small>Últimos 7 dias</small><b id="k-semana">0</b></div>
+      <div class="kpi"><small>Hoje</small><b id="k-hoje">0</b></div>
+    </div>
+    <div class="barra">
+      <input type="search" id="busca" placeholder="Buscar por nome, telefone ou e-mail" aria-label="Buscar">
+      <select id="filtro-status" aria-label="Filtrar por status"><option value="">Todos os status</option></select>
+      <button class="btn btn-linha" type="button" id="atualizar">Atualizar</button>
+      <button class="btn btn-ouro" type="button" id="exportar">Exportar CSV</button>
+      <span class="info" id="info"></span>
+    </div>
+    <div class="tabela-wrap">
+      <table>
+        <thead>
+          <tr><th>Data</th><th>Nome</th><th>Contato</th><th>Gasto mensal</th><th>Viagens/ano</th><th>Milhas e pontos</th><th>Origem</th><th>Status</th><th>Observação</th></tr>
+        </thead>
+        <tbody id="linhas"></tbody>
+      </table>
+      <p class="vazio" id="vazio" hidden>Nenhum lead por aqui ainda.</p>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  // Mesma URL de CRM_URL em js/main.js (App da Web do Google Apps Script, termina em /exec)
+  var CRM_URL = '';
+
+  var STATUS = ['Novo', 'Em contato', 'Ligação agendada', 'Consultoria agendada', 'Fechado', 'Perdido'];
+  var GASTOS = { '1k a 5k': 'R$ 1 a 5 mil', '5k a 10k': 'R$ 5 a 10 mil', '10k a 50k': 'R$ 10 a 50 mil', 'Acima de 50k': 'Acima de R$ 50 mil' };
+  var CHAVE = 'b2u_admin';
+  var cred = null, leads = [];
+  var $ = function (id) { return document.getElementById(id); };
+
+  function api(dados) {
+    var corpo = Object.assign({ usuario: cred.usuario, senha: cred.senha }, dados);
+    return fetch(CRM_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corpo) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j.ok) throw new Error(j.erro || 'Erro no CRM.'); return j; });
+  }
+
+  function toast(t, erro) {
+    var el = $('toast');
+    el.textContent = t; el.className = 'toast' + (erro ? ' erro' : ''); el.hidden = false;
+    clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 2600);
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function soDigitos(s) { return String(s || '').replace(/\D/g, ''); }
+  function dataBR(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return esc(iso);
+    return d.toLocaleDateString('pt-BR') + '<br>' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  }
+  function telWa(t) {
+    var n = soDigitos(t);
+    if (n.length === 10 || n.length === 11) n = '55' + n;
+    return n;
+  }
+
+  // Login
+  $('login-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var u = $('usuario').value.trim(), s = $('senha').value;
+    if (!u || !s) { $('login-msg').textContent = 'Preencha usuário e senha.'; return; }
+    entrar({ usuario: u, senha: s });
+  });
+
+  function entrar(c) {
+    cred = c;
+    $('entrar').disabled = true;
+    $('login-msg').textContent = '';
+    carregar().then(function () {
+      try { sessionStorage.setItem(CHAVE, JSON.stringify(c)); } catch (e) {}
+      $('tela-login').hidden = true;
+      $('painel').hidden = false;
+    }).catch(function (e) {
+      cred = null;
+      try { sessionStorage.removeItem(CHAVE); } catch (er) {}
+      $('tela-login').hidden = false;
+      $('painel').hidden = true;
+      $('login-msg').textContent = e.message;
+    }).then(function () { $('entrar').disabled = false; });
+  }
+
+  function carregar() {
+    if (!CRM_URL) {
+      // Sem CRM conectado: só o painel vazio, com o aviso
+      if (cred.usuario !== 'mk6' || cred.senha !== 'mk6') return Promise.reject(new Error('Usuário ou senha incorretos.'));
+      $('aviso-config').hidden = false;
+      leads = [];
+      desenhar();
+      return Promise.resolve();
+    }
+    $('atualizar').disabled = true;
+    return api({ action: 'listar' }).then(function (j) {
+      leads = j.leads || [];
+      if (j.status && j.status.length) STATUS = j.status;
+      if (j.planilha) { $('abrir-planilha').href = j.planilha; $('abrir-planilha').hidden = false; }
+      montaFiltro();
+      desenhar();
+    }).catch(function (e) {
+      if (e instanceof TypeError) throw new Error('Não foi possível falar com o CRM. Tente de novo.');
+      throw e;
+    }).finally(function () { $('atualizar').disabled = false; });
+  }
+
+  function montaFiltro() {
+    var sel = $('filtro-status'), atual = sel.value;
+    sel.innerHTML = '<option value="">Todos os status</option>' + STATUS.map(function (s) {
+      return '<option>' + esc(s) + '</option>';
+    }).join('');
+    sel.value = atual;
+  }
+
+  function filtrados() {
+    var q = $('busca').value.trim().toLowerCase(), qd = soDigitos(q), st = $('filtro-status').value;
+    return leads.filter(function (l) {
+      if (st && l.status !== st) return false;
+      if (!q) return true;
+      return (l.nome + ' ' + l.email).toLowerCase().indexOf(q) >= 0 || (qd && soDigitos(l.telefone).indexOf(qd) >= 0);
+    });
+  }
+
+  function desenhar() {
+    var agora = new Date(), hoje = agora.toDateString(), semana = agora - 7 * 864e5;
+    $('k-total').textContent = leads.length;
+    $('k-novos').textContent = leads.filter(function (l) { return l.status === 'Novo'; }).length;
+    $('k-semana').textContent = leads.filter(function (l) { return new Date(l.data) >= semana; }).length;
+    $('k-hoje').textContent = leads.filter(function (l) { return new Date(l.data).toDateString() === hoje; }).length;
+
+    var lista = filtrados();
+    var pl = function (n) { return n + (n === 1 ? ' lead' : ' leads'); };
+    $('info').textContent = lista.length === leads.length ? pl(leads.length) : lista.length + ' de ' + pl(leads.length);
+    $('vazio').hidden = lista.length > 0;
+    $('vazio').textContent = leads.length ? 'Nenhum lead encontrado com esses filtros.' : 'Nenhum lead por aqui ainda.';
+    $('linhas').innerHTML = lista.map(function (l) {
+      var origem = [l.utm_source, l.utm_medium, l.utm_campaign].filter(Boolean).map(esc).join(' / ') || 'Direto';
+      var opcoes = STATUS.map(function (s) { return '<option' + (s === l.status ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('');
+      return '<tr data-id="' + esc(l.id) + '">' +
+        '<td class="data" data-r="Data">' + dataBR(l.data) + '</td>' +
+        '<td class="nome" data-r="Nome">' + esc(l.nome) + '</td>' +
+        '<td class="contato" data-r="Contato"><a href="tel:+' + telWa(l.telefone) + '">' + esc(l.telefone) + '</a><br>' +
+          '<a href="mailto:' + esc(l.email) + '">' + esc(l.email) + '</a><br>' +
+          '<a class="wa" href="https://wa.me/' + telWa(l.telefone) + '" target="_blank" rel="noopener">Abrir WhatsApp</a></td>' +
+        '<td data-r="Gasto mensal">' + esc(GASTOS[l.gastos] || l.gastos) + '</td>' +
+        '<td data-r="Viagens/ano">' + esc(l.freq) + '</td>' +
+        '<td data-r="Milhas e pontos">' + esc(l.milhas) + '</td>' +
+        '<td class="origem" data-r="Origem">' + origem + '</td>' +
+        '<td data-r="Status"><select data-campo="status" data-s="' + esc(l.status) + '" aria-label="Status de ' + esc(l.nome) + '">' + opcoes + '</select></td>' +
+        '<td data-r="Observação"><textarea data-campo="observacao" rows="1" aria-label="Observação sobre ' + esc(l.nome) + '">' + esc(l.observacao) + '</textarea><div class="salvo"></div></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  // Status e observação
+  function salvar(el) {
+    var tr = el.closest('tr'), id = tr.dataset.id, campo = el.dataset.campo, valor = el.value;
+    var lead = leads.find(function (l) { return l.id === id; });
+    if (!lead || lead[campo] === valor) return;
+    if (!CRM_URL) return;
+    var dados = { action: 'atualizar', id: id };
+    dados[campo] = valor;
+    var aviso = tr.querySelector('.salvo');
+    api(dados).then(function () {
+      lead[campo] = valor;
+      if (campo === 'status') { el.dataset.s = valor; desenharKpis(); }
+      if (campo === 'observacao') { aviso.textContent = 'Salvo'; setTimeout(function () { aviso.textContent = ''; }, 1800); }
+      else toast('Status atualizado');
+    }).catch(function (e) {
+      el.value = lead[campo];
+      toast(e.message || 'Não foi possível salvar.', true);
+    });
+  }
+  function desenharKpis() {
+    $('k-novos').textContent = leads.filter(function (l) { return l.status === 'Novo'; }).length;
+  }
+  $('linhas').addEventListener('change', function (ev) { if (ev.target.dataset.campo) salvar(ev.target); });
+
+  $('busca').addEventListener('input', desenhar);
+  $('filtro-status').addEventListener('change', desenhar);
+  $('atualizar').addEventListener('click', function () {
+    carregar().then(function () { toast('Lista atualizada'); }, function (e) { toast(e.message, true); });
+  });
+  $('sair').addEventListener('click', function () {
+    try { sessionStorage.removeItem(CHAVE); } catch (e) {}
+    location.reload();
+  });
+
+  // Exportar CSV (abre certo no Excel)
+  $('exportar').addEventListener('click', function () {
+    var cols = [['data', 'Data'], ['nome', 'Nome'], ['telefone', 'Telefone'], ['email', 'E-mail'], ['gastos', 'Gasto mensal'],
+      ['freq', 'Viagens por ano'], ['milhas', 'Milhas e pontos'], ['status', 'Status'], ['observacao', 'Observação'],
+      ['utm_source', 'utm_source'], ['utm_medium', 'utm_medium'], ['utm_campaign', 'utm_campaign']];
+    var cel = function (v) { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    var csv = [cols.map(function (c) { return cel(c[1]); }).join(';')].concat(filtrados().map(function (l) {
+      return cols.map(function (c) { return cel(l[c[0]]); }).join(';');
+    })).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'leads-b2u-' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  // Mantém o acesso enquanto a aba estiver aberta
+  var salvo = null;
+  try { salvo = JSON.parse(sessionStorage.getItem(CHAVE)); } catch (e) {}
+  if (salvo && salvo.usuario) entrar(salvo);
+  else $('usuario').focus();
+})();
+</script>
+</body>
+</html>

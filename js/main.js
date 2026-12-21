@@ -118,10 +118,7 @@
     }
     if (n === 2 && !f.gastos.value) return 'Escolha uma opção para continuar.';
     if (n === 3 && !f.freq.value) return 'Escolha uma opção para continuar.';
-    if (n === 4) {
-      if (!f.milhas.value) return 'Escolha uma opção para continuar.';
-      if (!f.aceite.checked) return 'Marque o consentimento para concluir.';
-    }
+    if (n === 4 && !f.milhas.value) return 'Escolha uma opção para continuar.';
     return '';
   }
 
